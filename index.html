@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun Spesial!</title>
+    
+    <!-- Library Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="card">
+        <div class="card-content">
+            
+            <!-- Elemen Kue Ulang Tahun dengan Animasi Lilin -->
+            <div class="cake-container">
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+                <div class="cake">🎂</div>
+            </div>
+
+            <!-- Judul -->
+            <h1 class="title-font">Selamat Ulang Tahun! 🤗</h1>
+            
+            <p>Wih ada yang sedang merayakan ulang tahun nih! Semoga harimu penuh kebahagiaan dan keberuntungan!</p>
+            
+            <!-- Tombol Utama -->
+            <button id="btnKejutan" class="btn" onclick="bukaKejutan()">Buka Kado Spesial 🎁</button>
+
+            <!-- Pesan rahasia -->
+            <div id="pesanRahasia" class="hidden-message">
+                <p class="typed-text"><span id="element-ketik"></span></p>
+            </div>
+
+            <!-- Tombol Tambahan -->
+            <div class="extra-buttons" id="extraButtons" style="display: none;">
+                <!-- Tombol ini sudah diubah untuk menerbangkan balon -->
+                <button class="btn-secondary" onclick="terbangkanBalon()"> Balon 🎈</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Musik Latar (BGM) Ulang Tahun -->
+    <audio id="bgm" src="happy-birthday.mp3.mp3" preload="auto" loop></audio>
+    <script src="script.js"></script>
+</body>
+</html>

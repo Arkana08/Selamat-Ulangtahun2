@@ -1,0 +1,226 @@
+/* --- Dasar & Latar Belakang Animasi --- */
+body {
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Diubah agar tidak terpotong */
+    margin: 0;
+    padding: 20px 0; /* Memberi jarak atas-bawah */
+    box-sizing: border-box;
+    color: white;
+    overflow-x: hidden; /* Mencegah geser ke samping */
+    overflow-y: auto; /* Mengizinkan scroll ke bawah */
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- Efek Kartu Kaca (Glassmorphism) --- */
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    max-width: 500px;
+    width: 90%;
+    padding: 10px;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-content {
+    padding: 30px;
+}
+
+/* --- Tipografi --- */
+.title-font {
+    font-family: 'Poppins', sans-serif; /* Font diubah menjadi lebih simpel */
+    font-size: 2.5rem; /* Ukurannya sedikit disesuaikan agar pas dan rapi */
+    color: #fff;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    font-weight: 600;
+}
+
+p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 20px;
+}
+
+.typed-text {
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: #fff;
+    min-height: 100px;
+}
+
+.typed-cursor {
+    color: #ff4d6d;
+}
+
+/* --- Kotak Pesan Rahasia --- */
+.hidden-message {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 15px;
+    border-left: 5px solid #ff4d6d;
+    text-align: left;
+}
+
+/* --- Tombol-tombol --- */
+.btn {
+    background: linear-gradient(45deg, #ff4d6d, #ff758c);
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+}
+
+.btn:hover {
+    background: linear-gradient(45deg, #ff758c, #ff4d6d);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 6px 20px rgba(255, 77, 109, 0.6);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 10px 25px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+/* --- Styling Kue dan Animasi Lilin --- */
+.cake-container {
+    position: relative;
+    display: inline-block;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+.cake {
+    font-size: 3.5rem;
+    animation: bounceCake 2s infinite ease-in-out;
+}
+
+.candle {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 12px;
+    background-color: #f39c12;
+    border-radius: 3px;
+}
+
+.flame {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 15px;
+    background: linear-gradient(135deg, #f1c40f, #e74c3c);
+    border-radius: 50% 50% 20% 20%;
+    box-shadow: 0 0 10px #f1c40f, 0 0 20px #e74c3c;
+    animation: flickerFlame 0.8s infinite alternate ease-in-out;
+}
+
+@keyframes flickerFlame {
+    0% {
+        transform: translateX(-50%) scale(1) rotate(-2deg);
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateX(-50%) scale(1.15) rotate(2deg);
+        opacity: 1;
+        box-shadow: 0 0 15px #f1c40f, 0 0 25px #ff4d6d;
+    }
+}
+
+@keyframes bounceCake {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* --- Efek Balon Terbang --- */
+.balon-terbang {
+    position: fixed;
+    bottom: -50px;
+    font-size: 3rem;
+    z-index: 9999;
+    pointer-events: none;
+    animation: melayangKeAtas 4s ease-in forwards;
+}
+
+@keyframes melayangKeAtas {
+    0% { 
+        transform: translateY(0) rotate(0deg); 
+        opacity: 1; 
+    }
+    100% { 
+        transform: translateY(-110vh) rotate(15deg);
+        opacity: 0; 
+    }
+}
+
+/* --- Penyesuaian Ukuran Khusus Layar HP --- */
+@media (max-width: 600px) {
+    .title-font {
+        font-size: 2rem; /* Mengecilkan ukuran judul */
+    }
+    .cake {
+        font-size: 2.8rem; /* Mengecilkan ukuran ikon kue */
+    }
+    .card {
+        width: 85%; /* Membuat kotak sedikit menyempit */
+    }
+    .card-content {
+        padding: 20px 15px; /* Mengurangi ketebalan padding */
+    }
+    p, .typed-text {
+        font-size: 0.95rem; /* Menyesuaikan ukuran teks */
+    }
+    .btn {
+        padding: 12px 20px;
+        font-size: 1rem;
+    }
+}
